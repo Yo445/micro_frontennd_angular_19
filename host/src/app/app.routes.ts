@@ -1,0 +1,20 @@
+import { loadRemoteModule } from '@angular-architects/native-federation';
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  {
+    path: 'micro1',
+    loadComponent: () =>
+      loadRemoteModule('micro1', './Component').then((m) => m.AppComponent),
+  },
+  {
+    path: 'micro2',
+    loadComponent: () =>
+      loadRemoteModule('micro2', './Component').then((m) => m.AppComponent),
+  },
+  {
+    path: '**',
+    redirectTo: 'micro1',
+    pathMatch: 'full',
+  }
+];
